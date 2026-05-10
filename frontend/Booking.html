@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    .heading {
+      position: fixed;
+      background-color: #5b2bd9;
+      height: 100px;
+      width: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .heading h3 {
+      font-size: 30px;
+      color: white;
+    }
+
+    .container {
+      margin-top: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .doctor-card {
+      background-color: aliceblue;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 800px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .doctor-card img {
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .doctor-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .doctor-info h4 {
+      font-size: 30px;
+    }
+
+    .doctor-info button {
+      padding: 10px 20px;
+      background-color: #5b2bd9;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 150px;
+    }
+
+    .doctor-info button:hover {
+      background-color: #5b2bd9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="heading">
+    <h3>Book Your Session</h3>
+  </div>
+
+  <div class="container">
+    <div class="doctor-card">
+      <img src="https://hips.hearstapps.com/hmg-prod/images/portrait-of-a-happy-young-doctor-in-his-clinic-royalty-free-image-1661432441.jpg" alt="Dr. Aravind">
+      <div class="doctor-info">
+        <h4>Dr. Aravind</h4>
+        <button data-doctor="Dr. Aravind">Book</button>
+      </div>
+    </div>
+
+    <div class="doctor-card">
+      <img src="https://images.stockcake.com/public/6/a/7/6a7cde76-ad7d-4445-b096-47822b2e6dc4_large/confident-female-doctor-stockcake.jpg" alt="Dr. Bhindu">
+      <div class="doctor-info">
+        <h4>Dr. Bhindu</h4>
+        <button data-doctor="Dr. Bhindu">Book</button>
+      </div>
+    </div>
+  </div>
+
+
+    <script>
+    // Connect doctor selection to calendar page
+    document.querySelectorAll(".doctor-info button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const doctorName = btn.dataset.doctor;
+        // Save selected doctor to localStorage
+        localStorage.setItem("selectedDoctor", doctorName);
+        // Redirect to calendar page
+        window.location.href = "calendar.html";
+      });
+    });
+  </script>
+
+</body>
+</html>

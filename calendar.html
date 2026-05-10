@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .booking-container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #5b2bd9;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      background: #5b2bd9;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5b2bd9;
+    }
+  </style>
+</head>
+<body>
+  <div class="booking-container">
+    <h2 id="doctorName">Booking Appointment</h2>
+    <form id="bookingForm">
+      <label for="userName">Your Name</label>
+      <input type="text" id="userName" placeholder="Enter your name" required>
+
+      <label for="date">Choose Date</label>
+      <input type="date" id="date" required>
+
+      <label for="time">Choose Time</label>
+      <input type="time" id="time" required>
+
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </div>
+
+  <script>
+    // Ensure DOM is loaded before running scripts
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("bookingForm");
+      const doctorNameEl = document.getElementById("doctorName");
+
+      // Display selected doctor from localStorage
+      const doctor = localStorage.getItem("selectedDoctor") || "Unknown";
+      doctorNameEl.textContent = "Booking Appointment with " + doctor;
+
+      // Form submission
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const booking = {
+          doctor: doctor,
+          userName: document.getElementById("userName").value.trim(),
+          date: document.getElementById("date").value,
+          time: document.getElementById("time").value,
+        };
+
+        // Basic validation
+        if (!booking.userName || !booking.date || !booking.time) {
+          return alert("Please fill all fields.");
+        }
+
+        try {
+          const res = await fetch("http://localhost:5000/book", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(booking),
+          });
+
+          if (!res.ok) throw new Error("Server error");
+
+          const data = await res.json();
+          alert(data.message || "Booking confirmed!");
+          
+          // Optional: reset form
+          form.reset();
+
+        } catch (err) {
+          alert("Booking failed: " + err.message);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

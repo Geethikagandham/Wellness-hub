@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – WellnessHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --brand-yellow: #ffd54a;
+      --brand-purple: #5b2bd9;
+      --brand-blue: #3b82f6;
+      --text-dark: #222;
+      --text-light: #555;
+      --bg: #f9f9ff;
+      --white: #fff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text-dark);
+    }
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--brand-purple);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .logo img { width: 40px; border-radius: 50%; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: var(--brand-purple); }
+
+    /* About Section */
+    .about {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 2rem 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+    .about img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--brand-purple);
+    }
+    .about-text p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .about-text .btn {
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--brand-purple);
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .about-text .btn:hover {
+      background: #4321b5;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand-purple);
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+    footer .socials { margin: 1rem 0; }
+    footer .socials a {
+      margin: 0 .5rem;
+      color: #fff;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+    footer .socials a:hover { color: var(--brand-yellow); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">
+        <!-- <img src="https://img.icons8.com/color/96/mental-health.png" alt="logo"> -->
+        Wellness Hub
+      </div>
+      <ul>
+        <!-- <li><a href="file:///C:/Users/S%20Baby%20Srujana/Desktop/jnapthika/index1.html">Home</a></li> -->
+        <li><a href="about.html" style="color: var(--brand-purple);">About</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section class="about">
+    <!-- <img src="C:\Users\S Baby Srujana\Pictures\aboutpic.jpg" alt="About WellnessHub"> -->
+    <div class="about-text">
+      <h2>About WellnessHub</h2>
+      <p>
+        At <strong>WellnessHub</strong>, we believe every student deserves a safe space to share, heal, 
+        and grow. Our platform provides confidential counseling, peer support, and self-care resources 
+        tailored to the challenges of student life.
+      </p>
+      <p>
+        With a dedicated team of psychologists, mentors, and volunteers, we strive to build 
+        a community where mental well-being is prioritized and stigma-free.
+      </p>
+         </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <p><strong>CampusDost Prototype</strong> – For demo only, not a medical service.</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <p>In crisis, please call your local emergency number or helpline.</p>
+    <p>© 2025 CampusDost</p>
+  </footer>
+
+</body>
+</html>

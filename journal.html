@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellness Diary with Virtual Plant</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    min-height: 100vh;
+  }
+
+  /* Sidebar (25%) */
+  .sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .sidebar h3 {
+    color: #fff;
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .sidebar button {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #0288d1, #26c6da);
+    color: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .sidebar button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  /* Journal Area (75%) */
+  .journal-area {
+    flex: 3;
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+  }
+
+  .journal-area h2 {
+    text-align: center;
+    color: #0288d1;
+    font-size: 32px;
+  }
+
+  .journal-area input[type="text"],
+  .journal-area textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+    transition: box-shadow 0.2s;
+  }
+
+  .journal-area input[type="text"]:focus,
+  .journal-area textarea:focus {
+    box-shadow: 0 0 8px rgba(2,136,209,0.7);
+    border-color: #0288d1;
+  }
+
+  .save-btn {
+    align-self: center;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    background: linear-gradient(135deg, #0288d1, #26c6da);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  .mood-emoji {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 32px;
+  }
+
+  /* Plant container */
+  #plantContainer {
+    position: relative;
+    width: 60px;
+    height: 200px;
+    background: #8B5E3C; /* soil at bottom */
+    border-radius: 30px 30px 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: visible;
+  }
+
+  /* Stem */
+  .stem {
+    width: 8px;
+    background: green;
+    border-radius: 4px;
+    position: absolute;
+    bottom: 0;
+    transition: height 0.3s ease;
+  }
+
+  /* Leaves */
+  .leaf {
+    width: 15px;
+    height: 10px;
+    background: green;
+    position: absolute;
+    border-radius: 50%;
+    transform-origin: center;
+    transition: all 0.3s ease;
+  }
+
+  /* Flowers */
+  .flower {
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    animation: bloom 1s forwards;
+  }
+
+  @keyframes bloom {
+    0% { transform: translateX(-50%) scale(0); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Wellness Tools</h3>
+
+  <!-- Mood Tracker -->
+  <button onclick="toggleMoodPanel()">Mood Tracker</button>
+  <div id="moodPanel" style="display:none; flex-direction: column; gap:5px;">
+    <span style="font-size:24px; cursor:pointer;" onclick="selectMood('😀')">😀</span>
+    <span style="font-size:24px; cursor:pointer;" onclick="selectMood('😌')">😌</span>
+    <span style="font-size:24px; cursor:pointer;" onclick="selectMood('😢')">😢</span>
+    <span style="font-size:24px; cursor:pointer;" onclick="selectMood('😍')">😍</span>
+  </div>
+
+  <!-- Virtual Plant -->
+  <button onclick="waterPlant()">Water Plant 💧</button>
+  <div id="plantContainer">
+    <div class="stem" id="stem" style="height:20px;"></div>
+    <div class="leaf" id="leaf1" style="bottom:40px; left:-10px;"></div>
+    <div class="leaf" id="leaf2" style="bottom:70px; left:10px;"></div>
+    <div class="flower" id="flower"></div>
+  </div>
+
+  <!-- Music Player -->
+  <button onclick="toggleMusicPanel()">Music Player 🎵</button>
+  <div id="musicPanel" style="display:none; margin-top:5px;">
+    <button onclick="toggleMusic()">Play / Pause Music</button>
+    <audio id="bgMusic" loop>
+      <source src="https://orangefreesounds.com/wp-content/uploads/2025/04/Early-morning-bird-sounds.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</div>
+
+<div class="journal-area">
+  <div class="mood-emoji" id="moodEmoji"></div>
+  <h2>Write Your Journal</h2>
+  <input type="text" id="journalTitle" placeholder="Entry Title">
+  <textarea id="journalContent" rows="15" placeholder="Start writing your thoughts..."></textarea>
+  <button class="save-btn" onclick="saveJournal()">Save Entry</button>
+</div>
+
+<script>
+  // Mood Tracker
+  function toggleMoodPanel() {
+    const panel = document.getElementById('moodPanel');
+    panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+  }
+
+  function selectMood(emoji) {
+    document.getElementById('moodEmoji').textContent = emoji;
+  }
+
+  // Virtual Plant
+  const stem = document.getElementById('stem');
+  const leaf1 = document.getElementById('leaf1');
+  const leaf2 = document.getElementById('leaf2');
+  const flower = document.getElementById('flower');
+  let plantHeight = 20;
+  let waterCount = 0;
+
+  function waterPlant() {
+    if(plantHeight < 150) {
+      plantHeight += 15;
+      stem.style.height = plantHeight + 'px';
+
+      // Move leaves with stem
+      leaf1.style.bottom = (plantHeight - 10) + 'px';
+      leaf2.style.bottom = (plantHeight + 10) + 'px';
+      waterCount++;
+    }
+
+    if(waterCount >= 6) { // enough waterings -> bloom
+      flower.style.display = 'block';
+    }
+  }
+
+  // Music Player
+  const bgMusic = document.getElementById('bgMusic');
+  function toggleMusic() {
+    if(bgMusic.paused) bgMusic.play();
+    else bgMusic.pause();
+  }
+
+  // Save Journal
+  function saveJournal() {
+    const title = document.getElementById('journalTitle').value.trim();
+    const content = document.getElementById('journalContent').value.trim();
+    if(!title || !content) { alert('Please enter title and content'); return; }
+    alert(`Journal Saved!\nTitle: ${title}\nContent: ${content}`);
+
+    // Optionally reset plant
+    // plantHeight = 20;
+    // stem.style.height = plantHeight + 'px';
+    // flower.style.display = 'none';
+    // waterCount = 0;
+
+    document.getElementById('journalTitle').value = '';
+    document.getElementById('journalContent').value = '';
+  }
+
+  function toggleMusicPanel() {
+    const panel = document.getElementById('musicPanel');
+    panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+  }
+</script>
+
+</body>
+</html>

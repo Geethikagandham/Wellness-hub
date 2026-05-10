@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login - CampusDost</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f9f9ff, #f3f0ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+    h2 { margin-bottom: 1.5rem; color: #5b2bd9; }
+    input { width: 100%; padding: 0.8rem; margin: 0.6rem 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+    .btn { width: 100%; padding: 0.8rem; margin-top: 1rem; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; background: #5b2bd9; color: #fff; transition: 0.3s; }
+    .btn:hover { background: #4321b5; }
+    p { margin-top: 1rem; font-size: 0.9rem; }
+    p button { background: none; border: none; color: #5b2bd9; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2 id="formTitle">Student Login</h2>
+    <form id="StudentForm">
+      <input type="text" placeholder="Username" id="username" required>
+      <input type="password" placeholder="Password" id="password" required>
+      <button type="submit" class="btn" id="submitBtn">Login</button>
+    </form>
+
+    <p>
+      <span id="toggleText">Don't have an account?</span>
+      <button id="toggleBtn">Sign Up</button>
+    </p>
+  </div>
+
+  <script>
+    const formTitle = document.getElementById("formTitle");
+    const submitBtn = document.getElementById("submitBtn");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const toggleText = document.getElementById("toggleText");
+    const form = document.getElementById("StudentForm");
+    let isLogin = true;
+
+    // Toggle Login/Signup
+    toggleBtn.addEventListener("click", () => {
+      isLogin = !isLogin;
+      if (isLogin) {
+        formTitle.textContent = "Student Login";
+        submitBtn.textContent = "Login";
+        toggleText.textContent = "Don't have an account?";
+        toggleBtn.textContent = "Sign Up";
+      } else {
+        formTitle.textContent = "Student Sign Up";
+        submitBtn.textContent = "Sign Up";
+        toggleText.textContent = "Already have an account?";
+        toggleBtn.textContent = "Login";
+      }
+    });
+
+    // Handle Form Submit
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const user = {
+        userName: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value
+      };
+
+      try {
+        const endpoint = isLogin ? "/signin" : "/signup";
+        const res = await fetch(`http://localhost:5000${endpoint}`, {  // Make sure backend runs on port 5000
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(user)
+        });
+
+        // Check if fetch succeeded
+        if (!res.ok) {
+          const errorData = await res.json().catch(() => ({ message: "Server error" }));
+          throw new Error(errorData.message || "Server error");
+        }
+
+        const data = await res.json();
+        alert(data.message);
+
+        if (isLogin) {
+          localStorage.setItem("loggedInUser", user.userName);
+          window.location.href = "hhome.html";
+        } else {
+          toggleBtn.click();
+          form.reset();
+        }
+      } catch (err) {
+        alert("Error: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>

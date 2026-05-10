@@ -1,0 +1,134 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Good afternoon", "Hey there", "Hi bot", "Hello bot", "Yo", "Greetings", "Hi wellness bot", "Hey wellness assistant", "What's up", "How's it going", "Hiya"],
+      "responses": [
+        "Hello! How can I help you today?",
+        "Hi there! Ready for your wellness session?",
+        "Hey! How are you feeling today?",
+        "Hello! I'm here to assist with your wellness needs.",
+        "Hey! Let's make today a positive one!"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "Goodbye", "See you", "See you later", "Catch you later", "Talk to you later", "I am leaving", "Signing off", "Bye bot"],
+      "responses": [
+        "Goodbye! Take care of yourself!",
+        "See you! Stay positive!",
+        "Bye! Remember to relax and breathe.",
+        "Catch you later! Keep smiling!",
+        "Take care! Keep following your wellness routine!"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["Thanks", "Thank you", "Thanks a lot", "Thank you so much", "Thanks bot", "Thanks assistant", "Appreciate it", "Thanks a bunch"],
+      "responses": [
+        "You're welcome!",
+        "No problem! Stay positive!",
+        "Anytime! Keep up your wellness journey.",
+        "Glad I could help!",
+        "Happy to assist you anytime!"
+      ]
+    },
+    {
+      "tag": "appointment",
+      "patterns": [
+        "I want to book an appointment",
+        "Schedule a session",
+        "Can I make an appointment",
+        "Book a wellness session",
+        "I need a session",
+        "Set up an appointment",
+        "I want a wellness check",
+        "Book a consultation"
+      ],
+      "responses": [
+        "Sure! What date and time works for you?",
+        "Let's schedule your wellness session. When would you like it?",
+        "I can help you book a session. Please provide the details.",
+        "Your wellness appointment can be scheduled easily. Can you give me the preferred date and time?"
+      ]
+    },
+    {
+      "tag": "motivational",
+      "patterns": [
+        "I need motivation",
+        "Give me a tip",
+        "I feel down",
+        "I need encouragement",
+        "Motivate me",
+        "I am stressed",
+        "Feeling sad",
+        "I need a pep talk",
+        "I feel anxious",
+        "I am demotivated"
+      ],
+      "responses": [
+        "Take a deep breath and remember why you started.",
+        "Small steps every day lead to big changes.",
+        "Believe in yourself! You are stronger than you think.",
+        "Keep moving forward, no matter what.",
+        "Every day is a new chance to improve and be positive.",
+        "Focus on what you can control and let go of the rest.",
+        "You’ve got this! Take it one moment at a time."
+      ]
+    },
+    {
+      "tag": "wellness_tip",
+      "patterns": [
+        "Give me a wellness tip",
+        "Any health advice?",
+        "How can I stay healthy?",
+        "Tips for wellness",
+        "Daily wellness tip",
+        "Wellness advice",
+        "How to improve my health?",
+        "Healthy habits suggestions"
+      ],
+      "responses": [
+        "Drink plenty of water every day.",
+        "Take short breaks and stretch every hour.",
+        "Practice mindfulness for at least 5 minutes.",
+        "Eat nutritious foods and maintain balance in your meals.",
+        "Try to sleep at least 7-8 hours every night.",
+        "Incorporate light exercises or walks into your daily routine.",
+        "Stay hydrated and avoid excessive sugar or processed foods."
+      ]
+    },
+    {
+      "tag": "casual_talk",
+      "patterns": [
+        "How are you?",
+        "What’s up?",
+        "How's your day?",
+        "Are you okay?",
+        "Tell me something",
+        "What can you do?",
+        "Chat with me",
+        "How is it going?",
+        "What is new?"
+      ],
+      "responses": [
+        "I am just a bot, but I'm here to help you feel better!",
+        "I am feeling great assisting you!",
+        "Ready to help you with wellness and tips!",
+        "I am here to chat and guide you for wellness.",
+        "I love talking about wellness and motivation. How about you?",
+        "I am here to keep your spirits high and answer your questions!"
+      ]
+    },
+    {
+      "tag": "unknown",
+      "patterns": [],
+      "responses": [
+        "I'm not sure I understand. Could you rephrase?",
+        "Sorry, I didn't get that. Can you try again?",
+        "Oops! I’m not trained for that question yet.",
+        "Hmm, can you say that differently? I want to help!"
+      ]
+    }
+  ]
+}

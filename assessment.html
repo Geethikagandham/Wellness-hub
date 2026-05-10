@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PHQ-9</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f9fb;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 720px;
+      background: white;
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #0c8691;
+      text-align: center;
+    }
+
+    .question {
+      margin-bottom: 18px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #e6eef0;
+    }
+
+    .q-text {
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+
+    .options {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+    }
+
+    .option input {
+      transform: scale(1.05);
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    button {
+      background: #0c8691;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover { opacity: 0.95; }
+
+    .result {
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .container { width: 100%; padding: 18px; }
+      .options { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="form" aria-labelledby="phqTitle">
+    <h1 id="phqTitle">PHQ-9 Questionnaire</h1>
+
+    <!-- For each question: group radios by name (q1..q9), use values 0-3 -->
+    <form id="phqForm" novalidate>
+      <div class="question" id="q1">
+        <p class="q-text">1. Little interest or pleasure in doing things</p>
+        <div class="options" role="radiogroup" aria-labelledby="q1">
+          <label class="option"><input type="radio" name="q1" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q1" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q1" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q1" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="question" id="q2">
+        <p class="q-text">2. Feeling down, depressed, or hopeless</p>
+        <div class="options" role="radiogroup" aria-labelledby="q2">
+          <label class="option"><input type="radio" name="q2" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q2" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q2" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q2" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="question" id="q3">
+        <p class="q-text">3. Trouble falling or staying asleep, or sleeping too much</p>
+        <div class="options" role="radiogroup" aria-labelledby="q3">
+          <label class="option"><input type="radio" name="q3" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q3" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q3" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q3" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="question" id="q4">
+        <p class="q-text">4. Feeling tired or having little energy</p>
+        <div class="options" role="radiogroup" aria-labelledby="q4">
+          <label class="option"><input type="radio" name="q4" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q4" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q4" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q4" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="question" id="q5">
+        <p class="q-text">5. Poor appetite or overeating</p>
+        <div class="options" role="radiogroup" aria-labelledby="q5">
+          <label class="option"><input type="radio" name="q5" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q5" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q5" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q5" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="question" id="q6">
+        <p class="q-text">6. Feeling bad about yourself — or that you are a failure or have let yourself or your family down</p>
+        <div class="options" role="radiogroup" aria-labelledby="q6">
+          <label class="option"><input type="radio" name="q6" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q6" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q6" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q6" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="question" id="q7">
+        <p class="q-text">7. Trouble concentrating on things, such as reading the newspaper or watching television</p>
+        <div class="options" role="radiogroup" aria-labelledby="q7">
+          <label class="option"><input type="radio" name="q7" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q7" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q7" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q7" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="question" id="q8">
+        <p class="q-text">8. Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual</p>
+        <div class="options" role="radiogroup" aria-labelledby="q8">
+          <label class="option"><input type="radio" name="q8" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q8" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q8" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q8" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="question" id="q9">
+        <p class="q-text">9. Thoughts that you would be better off dead or of hurting yourself in some way</p>
+        <div class="options" role="radiogroup" aria-labelledby="q9">
+          <label class="option"><input type="radio" name="q9" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q9" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q9" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q9" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="result" id="resultText" aria-live="polite"></div>
+        <div>
+          <button type="submit">Submit</button>
+          <button type="button" id="resetBtn" style="margin-left:10px; background:#c9dede; color:#033233;">Reset</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <<script>
+  // Calculate score and show interpretation
+  document.getElementById('phqForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const totalQuestions = 9;
+    let score = 0;
+    const missing = [];
+
+    for (let i = 1; i <= totalQuestions; i++) {
+      const radios = document.getElementsByName('q' + i);
+      let answered = false;
+      for (const r of radios) {
+        if (r.checked) {
+          score += Number(r.value);
+          answered = true;
+          break;
+        }
+      }
+      if (!answered) missing.push(i);
+    }
+
+    if (missing.length) {
+      alert('Please answer question(s): ' + missing.join(', '));
+      document.getElementById('resultText').textContent = '';
+      return;
+    }
+
+    // PHQ-9 severity interpretation
+    let severity = '';
+    if (score <= 4) severity = 'Minimal or none : Cheers to your mental health';
+    else if (score <= 9) severity = 'Mild : You just need self care, relax, meditate and journal';
+    else if (score <= 14) severity = 'Moderate : All you need is little help talk to our counsellor and therapist';
+    else if (score <= 19) severity = 'Moderately severe : You need a professional support dont stress';
+    else severity = 'Severe : Please reach out for urgent professional help or helpline';
+
+    const resultEl = document.getElementById('resultText');
+    resultEl.textContent = `Score: ${score} — ${severity}`;
+  });
+
+  // ✅ Reset button listener OUTSIDE submit handler
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    document.getElementById('phqForm').reset();
+    document.getElementById('resultText').textContent = '';
+  });
+</script>
+</body>
+</html>

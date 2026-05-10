@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming Mind Logo Animation</title>
+    <script>
+    // Redirect after 3 seconds (SVG animation duration)
+    setTimeout(function() {
+        // Add transition class to body for fade-out + zoom-in
+        document.body.classList.add('transition-out');
+
+        // Redirect after 1 second (transition duration)
+        setTimeout(function() {
+            window.location.href = "Home.html"; 
+        }, 1000);
+    }, 3000);
+    </script>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #F5F5F5;
+            font-family: 'Montserrat', sans-serif;
+            /* Ensure smooth transform for transition */
+            transform-origin: center;
+        }
+        .container {
+            text-align: center;
+        }
+        svg {
+            width: 200px;
+            height: 200px;
+        }
+        .text {
+            margin-top: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #4A90E2;
+        }
+        .text span {
+            font-weight: 300;
+            font-style: italic;
+            color: #9B59B6;
+        }
+
+        /* New transition: fade out + zoom in */
+        body.transition-out {
+            animation: fadeZoomOut 1s forwards;
+        }
+
+        @keyframes fadeZoomOut {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg id="blooming-mind" viewBox="0 0 100 100">
+            <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4A90E2;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9B59B6;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <!-- Brain outline (initial state) -->
+            <path id="brain" d="M50 20 C30 20, 20 40, 30 60 C40 80, 60 80, 70 60 C80 40, 70 20, 50 20" fill="none" stroke="#808080" stroke-width="2">
+                <animate
+                    attributeName="d"
+                    dur="3s"
+                    repeatCount="indefinite"
+                    values="
+                        M50 20 C30 20, 20 40, 30 60 C40 80, 60 80, 70 60 C80 40, 70 20, 50 20;
+                        M50 10 C25 10, 15 30, 25 50 C35 70, 65 70, 75 50 C85 30, 75 10, 50 10;
+                        M50 10 C20 10, 10 30, 20 50 C30 90, 70 90, 80 50 C90 30, 80 10, 50 10;
+                        M50 20 C30 20, 20 40, 30 60 C40 80, 60 80, 70 60 C80 40, 70 20, 50 20"
+                    keyTimes="0;0.3;0.7;1"
+                />
+                <animate
+                    attributeName="fill"
+                    dur="3s"
+                    repeatCount="indefinite"
+                    values="none;none;url(#gradient);url(#gradient)"
+                    keyTimes="0;0.3;0.7;1"
+                />
+            </path>
+            <!-- Lotus petals (revealed during bloom) -->
+            <path id="petal1" d="M50 50 C45 30, 55 30, 50 50" fill="url(#gradient)" opacity="0">
+                <animate
+                    attributeName="opacity"
+                    dur="3s"
+                    repeatCount="indefinite"
+                    values="0;0;1;1"
+                    keyTimes="0;0.5;0.7;1"
+                />
+                <animate
+                    attributeName="d"
+                    dur="3s"
+                    repeatCount="indefinite"
+                    values="
+                        M50 50 C45 30, 55 30, 50 50;
+                        M50 50 C40 20, 60 20, 50 50;
+                        M50 50 C40 20, 60 20, 50 50;
+                        M50 50 C45 30, 55 30, 50 50"
+                    keyTimes="0;0.5;0.7;1"
+                />
+            </path>
+            <path id="petal2" d="M50 50 C30 45, 30 55, 50 50" fill="url(#gradient)" opacity="0">
+                <animate
+                    attributeName="opacity"
+                    dur="3s"
+                    repeatCount="indefinite"
+                    values="0;0;1;1"
+                    keyTimes="0;0.5;0.7;1"
+                />
+                <animate
+                    attributeName="d"
+                    dur="3s"
+                    repeatCount="indefinite"
+                    values="
+                        M50 50 C30 45, 30 55, 50 50;
+                        M50 50 C20 40, 20 60, 50 50;
+                        M50 50 C20 40, 20 60, 50 50;
+                        M50 50 C30 45, 30 55, 50 50"
+                    keyTimes="0;0.5;0.7;1"
+                />
+            </path>
+            <!-- Sparkle effect -->
+            <circle cx="50" cy="30" r="2" fill="#FFFFFF" opacity="0">
+                <animate
+                    attributeName="opacity"
+                    dur="3s"
+                    repeatCount="indefinite"
+                    values="0;0;1;0"
+                    keyTimes="0;0.6;0.8;1"
+                />
+                <animate
+                    attributeName="cy"
+                    dur="3s"
+                    repeatCount="indefinite"
+                    values="30;30;20;20"
+                    keyTimes="0;0.6;0.8;1"
+                />
+            </circle>
+        </svg>
+        <div class="text">
+            Mental Health <span>Wellness Hub</span>
+        </div>
+    </div>
+    <script>
+        // Optional: Add subtle pulse effect to text
+        const text = document.querySelector('.text');
+        text.animate(
+            [
+                { transform: 'scale(1)' },
+                { transform: 'scale(1.05)' },
+                { transform: 'scale(1)' }
+            ],
+            {
+                duration: 2000,
+                iterations: Infinity,
+                easing: 'ease-in-out'
+            }
+        );
+    </script>
+</body>
+</html>

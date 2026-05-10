@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Animated Robot</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(120deg, #e0f7fa, #b3e5fc);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .logo-container {
+    text-align: center;
+    position: relative;
+  }
+
+  /* Robot enters from left */
+  .robot {
+    width: 100px;
+    height: 160px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: enter 2s ease-out forwards;
+  }
+
+  /* Head */
+  .head {
+    width: 60px;
+    height: 60px;
+    background: #90caf9;
+    border-radius: 10px;
+    position: relative;
+  }
+
+  /* Eyes */
+  .eye {
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 18px;
+  }
+  .eye.left { left: 12px; animation: blink 2s infinite; }
+  .eye.right { right: 12px; animation: blink 2s infinite; }
+
+  /* Antenna */
+  .antenna {
+    width: 6px;
+    height: 20px;
+    background: #d10202;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    box-shadow: 0 0 10px #d12502;
+    animation: glow 1.5s infinite alternate;
+  }
+
+  /* Body */
+  .body {
+    width: 50px;
+    height: 50px;
+    background: #64b5f6;
+    border-radius: 10px;
+    position: relative;
+    margin-top: 5px;
+  }
+
+  /* Arms */
+  .arm {
+    width: 15px;
+    height: 35px;
+    background: #90caf9;
+    border-radius: 10px;
+    position: absolute;
+    top: 10px;
+    transform-origin: top center;
+  }
+  .arm.left { left: -20px; animation: wave 1s infinite alternate 3s; } /* only left hand waves */
+  .arm.right { right: -20px; }
+
+  /* Legs */
+  .leg {
+    width: 15px;
+    height: 35px;
+    background: #90caf9;
+    border-radius: 8px;
+    position: absolute;
+    bottom: -40px;
+  }
+  .leg.left { left: 5px; }
+  .leg.right { right: 5px; }
+
+  /* Speech bubble */
+  .speech-bubble {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0288d1;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    opacity: 0;
+    animation: pop 1s forwards 3s, float 3s infinite alternate 3s;
+  }
+
+  .logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0288d1;
+    margin-top: 20px;
+  }
+
+  /* Animations */
+  @keyframes enter {
+    0% { transform: translateX(-150%); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes wave {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(20deg); }
+    100% { transform: rotate(-20deg); }
+  }
+
+  @keyframes blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 5px #0288d1; }
+    100% { box-shadow: 0 0 20px #0288d1; }
+  }
+
+  @keyframes pop {
+    0% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  }
+
+  @keyframes float {
+    0% { transform: translateX(-50%) translateY(0); }
+    100% { transform: translateX(-50%) translateY(-10px); }
+  }
+
+</style>
+<script>
+    // Redirect after 3 seconds (SVG animation duration)
+    setTimeout(function() {
+        // Add transition class to body for fade-out + zoom-in
+        document.body.classList.add('transition-out');
+
+        // Redirect after 1 second (transition duration)
+        setTimeout(function() {
+            window.location.href = "chatbot.html"; 
+        }, 1000);
+    }, 3000);
+    </script>
+</head>
+<body>
+
+<div class="logo-container">
+  <div class="robot">
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="antenna"></div>
+    </div>
+    <div class="body">
+      <div class="arm left"></div> <!-- waving hand -->
+      <div class="arm right"></div>
+      <div class="leg left"></div>
+      <div class="leg right"></div>
+    </div>
+  </div>
+  <div class="speech-bubble">Hello!</div>
+  <div class="logo-text">HEALIX SAYS HELLO!</div>
+</div>
+
+</body>
+</html>

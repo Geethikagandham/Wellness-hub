@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wellness Games Suite</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #d9f0ff, #e0ffe0);
+    }
+
+    .game-wrapper {
+      display: flex;
+      width: 400%;
+      height: 100vh;
+      transition: transform 1s ease;
+      position: relative;
+    }
+
+    .game {
+      width: 25%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Transition Overlay for Animations */
+    #transitionOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Next Button Styles */
+    .next-btn {
+      position: absolute;
+      bottom: 50px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 12px;
+      background: #0288d1;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Bubble Game Styles */
+    #bubbleCanvas {
+      width: 80%;
+      height: 80%;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    /* Puzzle Styles */
+    #puzzleContainer {
+      width: 80%;
+      height: 80%;
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #puzzle {
+      display: grid;
+      grid-template-columns: repeat(3, 80px);
+      grid-template-rows: repeat(3, 80px);
+      gap: 5px;
+      margin-top: 20px;
+    }
+
+    .tile {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .tile:hover {
+      background: linear-gradient(135deg, #d0eaff, #a3d8ff);
+      transform: translateY(-2px);
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #0288d1;
+      text-align: center;
+      min-height: 30px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #26c6da;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 15px;
+      font-size: 16px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Memory Game Styles */
+    #memoryGame {
+      display: grid;
+      grid-template-columns: repeat(4, 100px);
+      grid-gap: 15px;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .memory-tile {
+      width: 100px;
+      height: 100px;
+      background: #c3e6cb;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 50px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .memory-tile.flipped {
+      background: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .memory-tile.matched {
+      background: #a3d8ff;
+      cursor: default;
+    }
+
+    #memoryCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    /* Stretch Game Styles */
+    #stretchContainer {
+      width: 80%;
+      max-width: 400px;
+      height: 80%;
+      max-height: 500px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #stretchCanvas {
+      width: 100%;
+      height: 60%;
+      border-radius: 20px;
+    }
+
+    #stretchInstruction {
+      font-size: 20px;
+      margin: 20px 0;
+      text-align: center;
+      min-height: 60px;
+      color: #0288d1;
+    }
+
+    #stretchStartBtn {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4db6ac;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #stretchStartBtn:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div id="transitionOverlay"></div>
+  <div class="game-wrapper" id="gameWrapper">
+    <!-- Bubble Garden Game -->
+    <div class="game" id="bubbleGame">
+      <canvas id="bubbleCanvas"></canvas>
+      <button class="next-btn" onclick="nextGame(1)">Next Game</button>
+    </div>
+
+    <!-- Daily Puzzle Game -->
+    <div class="game" id="puzzleGame">
+      <div id="puzzleContainer">
+        <h2>Daily Wellness Puzzle 🧩</h2>
+        <div id="puzzle"></div>
+        <div id="message"></div>
+        <button onclick="shuffleTiles()">Shuffle Puzzle</button>
+        <button class="next-btn" onclick="nextGame(2)">Next Game</button>
+      </div>
+    </div>
+
+    <!-- Memory Game -->
+    <div class="game" id="memoryGameContainer">
+      <div id="memoryGame"></div>
+      <canvas id="memoryCanvas"></canvas>
+      <button class="next-btn" onclick="nextGame(3)">Next Game</button>
+    </div>
+
+    <!-- Stretch Visualizer Game -->
+    <div class="game" id="stretchGame">
+      <div id="stretchContainer">
+        <div id="stretchInstruction">Click Start to begin a guided stretch sequence!</div>
+        <canvas id="stretchCanvas"></canvas>
+        <button id="stretchStartBtn">Start</button>
+        <button class="next-btn" onclick="nextGame(0)">Back to First Game</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========= Game Transition =========
+    const gameWrapper = document.getElementById('gameWrapper');
+    const transitionOverlay = document.getElementById('transitionOverlay');
+    const transitionCanvas = document.createElement('canvas');
+    transitionOverlay.appendChild(transitionCanvas);
+    const transitionCtx = transitionCanvas.getContext('2d');
+
+    function resizeTransitionCanvas() {
+      transitionCanvas.width = window.innerWidth;
+      transitionCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeTransitionCanvas);
+    resizeTransitionCanvas();
+
+    class TransitionParticle {
+      constructor() {
+        this.x = Math.random() * transitionCanvas.width;
+        this.y = Math.random() * transitionCanvas.height;
+        this.size = 5 + Math.random() * 10;
+        this.speedX = Math.random() * 2 - 1;
+        this.speedY = Math.random() * 2 - 1;
+        this.color = `hsl(${Math.random() * 360}, 70%, 80%)`;
+        this.alpha = 1;
+      }
+      draw() {
+        transitionCtx.globalAlpha = this.alpha;
+        transitionCtx.beginPath();
+        transitionCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        transitionCtx.fillStyle = this.color;
+        transitionCtx.fill();
+        transitionCtx.globalAlpha = 1;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.alpha -= 0.02;
+        this.size *= 0.98;
+        this.draw();
+      }
+    }
+
+    let transitionParticles = [];
+
+    function startTransitionAnimation(callback) {
+      transitionParticles = [];
+      for (let i = 0; i < 50; i++) transitionParticles.push(new TransitionParticle());
+      transitionOverlay.style.opacity = '1';
+      let frameCount = 0;
+      function animateTransition() {
+        transitionCtx.clearRect(0, 0, transitionCanvas.width, transitionCanvas.height);
+        transitionParticles = transitionParticles.filter(p => p.alpha > 0 && p.size > 0.5);
+        transitionParticles.forEach(p => p.update());
+        frameCount++;
+        if (frameCount < 60) {
+          requestAnimationFrame(animateTransition);
+        } else {
+          transitionOverlay.style.opacity = '0';
+          callback();
+        }
+      }
+      animateTransition();
+    }
+
+    function nextGame(nextIndex) {
+      startTransitionAnimation(() => {
+        gameWrapper.style.transform = `translateX(-${nextIndex * 25}%)`;
+      });
+    }
+
+    // ========= Bubble Garden =========
+    const bubbleCanvas = document.getElementById('bubbleCanvas');
+    const bubbleCtx = bubbleCanvas.getContext('2d');
+
+    function resizeBubbleCanvas() {
+      bubbleCanvas.width = bubbleCanvas.clientWidth;
+      bubbleCanvas.height = bubbleCanvas.clientHeight;
+    }
+    window.addEventListener('resize', resizeBubbleCanvas);
+    resizeBubbleCanvas();
+
+    function random(min, max) { return Math.random() * (max - min) + min; }
+
+    class Bubble {
+      constructor() {
+        this.x = random(20, bubbleCanvas.width - 20);
+        this.y = bubbleCanvas.height + random(0, 100);
+        this.radius = random(15, 30);
+        this.speed = random(0.5, 1.2);
+        this.color = `rgba(${Math.floor(random(150, 255))},${Math.floor(random(150, 255))},${Math.floor(random(200, 255))},0.7)`;
+      }
+      draw() {
+        bubbleCtx.beginPath();
+        bubbleCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        bubbleCtx.fillStyle = this.color;
+        bubbleCtx.fill();
+      }
+      update() {
+        this.y -= this.speed;
+        if (this.y + this.radius < 0) this.y = bubbleCanvas.height + this.radius;
+        this.draw();
+      }
+    }
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.radius = random(2, 5);
+        this.color = `rgba(${Math.floor(random(200, 255))},${Math.floor(random(150, 255))},${Math.floor(random(200, 255))},1)`;
+        this.speedX = random(-1, 1);
+        this.speedY = random(-1, -3);
+        this.alpha = 1;
+      }
+      draw() {
+        bubbleCtx.beginPath();
+        bubbleCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        bubbleCtx.fillStyle = this.color;
+        bubbleCtx.fill();
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.alpha -= 0.02;
+        this.radius *= 0.96;
+        this.draw();
+      }
+    }
+
+    const bubbles = [];
+    const particles = [];
+    for (let i = 0; i < 25; i++) bubbles.push(new Bubble());
+
+    bubbleCanvas.addEventListener('click', function(e) {
+      const rect = bubbleCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      for (let b of bubbles) {
+        const d = Math.hypot(b.x - mx, b.y - my);
+        if (d < b.radius) {
+          for (let j = 0; j < 8; j++) particles.push(new Particle(b.x, b.y));
+          b.y = bubbleCanvas.height + b.radius;
+          b.x = random(20, bubbleCanvas.width - 20);
+        }
+      }
+    });
+
+    function animateBubbles() {
+      bubbleCtx.clearRect(0, 0, bubbleCanvas.width, bubbleCanvas.height);
+      for (let b of bubbles) b.update();
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        if (p.alpha <= 0 || p.radius <= 0) particles.splice(i, 1);
+      }
+      requestAnimationFrame(animateBubbles);
+    }
+    animateBubbles();
+
+    // ========= Puzzle Game =========
+    const puzzle = document.getElementById('puzzle');
+    let tiles = [];
+    let emptyIndex = 8;
+    const wellnessMessages = [
+      "This too shall pass — every challenge is temporary.",
+      "You are stronger than you feel right now.",
+      "Sometimes letting go is the most courageous act.",
+      "Focus on one small step today; progress is progress.",
+      "Your feelings are valid, even the difficult ones.",
+      "You cannot control everything, but you can control how you respond.",
+      "It’s okay to rest; self-care is not selfish.",
+      "Mistakes are proof that you are trying.",
+      "One deep breath can reset your perspective.",
+      "You do not have to solve everything at once."
+    ];
+    const todayMessage = wellnessMessages[new Date().getDay() % wellnessMessages.length];
+
+    function initTiles() {
+      tiles = [];
+      for (let i = 1; i <= 8; i++) tiles.push(i);
+      tiles.push(null);
+      renderTiles();
+    }
+
+    function renderTiles() {
+      puzzle.innerHTML = '';
+      tiles.forEach((num, idx) => {
+        const div = document.createElement('div');
+        div.className = 'tile';
+        if (num !== null) div.textContent = num;
+        div.addEventListener('click', () => moveTile(idx));
+        puzzle.appendChild(div);
+      });
+    }
+
+    function moveTile(idx) {
+      const adjacent = [idx - 1, idx + 1, idx - 3, idx + 3];
+      if (adjacent.includes(emptyIndex)) {
+        [tiles[idx], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[idx]];
+        emptyIndex = idx;
+        renderTiles();
+        checkWin();
+      }
+    }
+
+    function shuffleTiles() {
+      for (let i = 0; i < 100; i++) {
+        const movable = [];
+        const adjacent = [emptyIndex - 1, emptyIndex + 1, emptyIndex - 3, emptyIndex + 3];
+        for (let a of adjacent) {
+          if (a >= 0 && a < tiles.length) movable.push(a);
+        }
+        const rand = movable[Math.floor(Math.random() * movable.length)];
+        [tiles[rand], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[rand]];
+        emptyIndex = rand;
+      }
+      document.getElementById('message').textContent = '';
+      renderTiles();
+    }
+
+    function checkWin() {
+      for (let i = 0; i < 8; i++) {
+        if (tiles[i] !== i + 1) return;
+      }
+      document.getElementById('message').textContent = todayMessage;
+    }
+
+    initTiles();
+
+    // ========= Memory Game =========
+    const symbols = ["🌸", "🍃", "🌼", "🍀", "🌺", "🌿", "🌷", "☘️"];
+    let tilesArray = [...symbols, ...symbols];
+    let firstTile = null;
+    let secondTile = null;
+    let lock = false;
+    let matchedPairs = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    shuffle(tilesArray);
+
+    const memoryGame = document.getElementById('memoryGame');
+    const memoryCanvas = document.getElementById('memoryCanvas');
+    const memoryCtx = memoryCanvas.getContext('2d');
+
+    function resizeMemoryCanvas() {
+      memoryCanvas.width = window.innerWidth;
+      memoryCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeMemoryCanvas);
+    resizeMemoryCanvas();
+
+    tilesArray.forEach(symbol => {
+      const tile = document.createElement('div');
+      tile.classList.add('memory-tile');
+      tile.dataset.symbol = symbol;
+      tile.addEventListener('click', () => flipTile(tile));
+      memoryGame.appendChild(tile);
+    });
+
+    function flipTile(tile) {
+      if (lock || tile.classList.contains('flipped') || tile.classList.contains('matched')) return;
+      tile.textContent = tile.dataset.symbol;
+      tile.classList.add('flipped');
+
+      if (!firstTile) {
+        firstTile = tile;
+      } else {
+        secondTile = tile;
+        lock = true;
+        if (firstTile.dataset.symbol === secondTile.dataset.symbol) {
+          firstTile.classList.add('matched');
+          secondTile.classList.add('matched');
+          matchedPairs++;
+          if (matchedPairs === 8) triggerGarden();
+          resetTurn();
+        } else {
+          setTimeout(() => {
+            firstTile.textContent = '';
+            secondTile.textContent = '';
+            firstTile.classList.remove('flipped');
+            secondTile.classList.remove('flipped');
+            resetTurn();
+          }, 800);
+        }
+      }
+    }
+
+    function resetTurn() {
+      firstTile = null;
+      secondTile = null;
+      lock = false;
+    }
+
+    class Flower {
+      constructor() {
+        this.x = Math.random() * window.innerWidth;
+        this.y = window.innerHeight;
+        this.size = 0;
+        this.maxSize = 30 + Math.random() * 30;
+        this.growthSpeed = 0.5 + Math.random() * 1;
+        this.color = `hsl(${Math.random() * 360}, 70%, 70%)`;
+        this.petalCount = 5 + Math.floor(Math.random() * 3);
+        this.leafLength = 15 + Math.random() * 15;
+        this.stemHeight = 20 + Math.random() * 50;
+        this.angle = Math.random() * Math.PI / 6 - Math.PI / 12;
+        this.swayDirection = Math.random() > 0.5 ? 1 : -1;
+      }
+
+      draw() {
+        this.angle += 0.005 * this.swayDirection;
+        if (Math.abs(this.angle) > Math.PI / 12) this.swayDirection *= -1;
+
+        const swayX = Math.sin(this.angle) * 10;
+
+        memoryCtx.beginPath();
+        memoryCtx.strokeStyle = 'green';
+        memoryCtx.lineWidth = 3;
+        memoryCtx.moveTo(this.x + swayX, this.y);
+        memoryCtx.lineTo(this.x + swayX, this.y - this.stemHeight - this.size);
+        memoryCtx.stroke();
+
+        memoryCtx.beginPath();
+        memoryCtx.strokeStyle = 'green';
+        memoryCtx.lineWidth = 2;
+        memoryCtx.moveTo(this.x + swayX, this.y - this.stemHeight / 2);
+        memoryCtx.lineTo(this.x + swayX - this.leafLength, this.y - this.stemHeight / 2 - this.leafLength / 2);
+        memoryCtx.stroke();
+
+        memoryCtx.beginPath();
+        memoryCtx.moveTo(this.x + swayX, this.y - this.stemHeight / 2);
+        memoryCtx.lineTo(this.x + swayX + this.leafLength, this.y - this.stemHeight / 2 - this.leafLength / 2);
+        memoryCtx.stroke();
+
+        memoryCtx.fillStyle = this.color;
+        for (let i = 0; i < this.petalCount; i++) {
+          const angle = (i * (360 / this.petalCount)) * Math.PI / 180;
+          const petalX = this.x + swayX + Math.cos(angle) * this.size;
+          const petalY = this.y - this.stemHeight - this.size + Math.sin(angle) * this.size;
+          memoryCtx.beginPath();
+          memoryCtx.arc(petalX, petalY, this.size / 2, 0, Math.PI * 2);
+          memoryCtx.fill();
+          memoryCtx.shadowBlur = 10;
+          memoryCtx.shadowColor = this.color;
+        }
+      }
+
+      grow() {
+        if (this.size < this.maxSize) {
+          this.size += this.growthSpeed;
+        }
+        this.draw();
+      }
+    }
+
+    class Petal {
+      constructor() {
+        this.x = Math.random() * window.innerWidth;
+        this.y = Math.random() * window.innerHeight;
+        this.size = 5 + Math.random() * 10;
+        this.speedY = 0.2 + Math.random() * 0.5;
+        this.color = `hsl(${Math.random() * 360}, 70%, 80%)`;
+      }
+
+      draw() {
+        this.y -= this.speedY;
+        if (this.y < -10) this.y = window.innerHeight + 10;
+        memoryCtx.beginPath();
+        memoryCtx.fillStyle = this.color;
+        memoryCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        memoryCtx.fill();
+      }
+    }
+
+    let flowers = [];
+    let petals = [];
+
+    function triggerGarden() {
+      for (let i = 0; i < 20; i++) flowers.push(new Flower());
+      for (let i = 0; i < 50; i++) petals.push(new Petal());
+      animateGarden();
+    }
+
+    function animateGarden() {
+      memoryCtx.clearRect(0, 0, memoryCanvas.width, memoryCanvas.height);
+      for (let f of flowers) f.grow();
+      for (let p of petals) p.draw();
+      requestAnimationFrame(animateGarden);
+    }
+
+    // ========= Stretch Visualizer Game =========
+    const stretchCanvas = document.getElementById('stretchCanvas');
+    const stretchCtx = stretchCanvas.getContext('2d');
+    const stretchStartBtn = document.getElementById('stretchStartBtn');
+    const stretchInstruction = document.getElementById('stretchInstruction');
+
+    function resizeStretchCanvas() {
+      stretchCanvas.width = stretchCanvas.clientWidth;
+      stretchCanvas.height = stretchCanvas.clientHeight;
+    }
+    window.addEventListener('resize', resizeStretchCanvas);
+    resizeStretchCanvas();
+
+    let isRunning = false;
+    let phase = 0;
+    let angle = 0; // For neck tilt (left/right) and side bends
+    let shoulderOffset = 0; // For shoulder shrugs
+    let headOffset = 0; // For forward head tilt
+    let armAngle = 0; // For arm circles
+    let wristAngle = 0; // For wrist rotations
+    let ankleAngle = 0; // For ankle rolls
+    const stretchPhases = [
+      { text: 'Tilt head right (ear to shoulder)...', duration: 5000, targetAngle: Math.PI / 6, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Hold gently...', duration: 2000, targetAngle: Math.PI / 6, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Return to center...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Tilt head left (ear to shoulder)...', duration: 5000, targetAngle: -Math.PI / 6, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Hold gently...', duration: 2000, targetAngle: -Math.PI / 6, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Return to center...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Shrug shoulders up...', duration: 4000, targetAngle: 0, targetShoulder: -20, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Hold gently...', duration: 2000, targetAngle: 0, targetShoulder: -20, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Lower shoulders...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Tilt head forward (chin to chest)...', duration: 4000, targetAngle: 0, targetShoulder: 0, targetHead: 30, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Hold gently...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 30, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Return to center...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Side bend right (reach down)...', duration: 5000, targetAngle: Math.PI / 8, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Hold gently...', duration: 2000, targetAngle: Math.PI / 8, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Return to center...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Side bend left (reach down)...', duration: 5000, targetAngle: -Math.PI / 8, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Hold gently...', duration: 2000, targetAngle: -Math.PI / 8, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Return to center...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Arm circles forward...', duration: 5000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: Math.PI * 2, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Hold arms extended...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: Math.PI * 2, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Return to sides...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Arm circles backward...', duration: 5000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: -Math.PI * 2, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Hold arms extended...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: -Math.PI * 2, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Return to sides...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Rotate wrists outward...', duration: 4000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: Math.PI / 4, targetAnkle: 0 },
+      { text: 'Hold gently...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: Math.PI / 4, targetAnkle: 0 },
+      { text: 'Return to neutral...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Roll ankles outward...', duration: 4000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: Math.PI / 6 },
+      { text: 'Hold gently...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: Math.PI / 6 },
+      { text: 'Return to neutral...', duration: 2000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 },
+      { text: 'Well done! Relax.', duration: 3000, targetAngle: 0, targetShoulder: 0, targetHead: 0, targetArm: 0, targetWrist: 0, targetAnkle: 0 }
+    ];
+
+    function drawStretchFigure() {
+      stretchCtx.clearRect(0, 0, stretchCanvas.width, stretchCanvas.height);
+
+      // Draw body (torso)
+      stretchCtx.beginPath();
+      stretchCtx.moveTo(stretchCanvas.width / 2 + Math.sin(angle) * 20, stretchCanvas.height * 0.4 + shoulderOffset);
+      stretchCtx.lineTo(stretchCanvas.width / 2 + Math.sin(angle) * 20, stretchCanvas.height * 0.7 + shoulderOffset);
+      stretchCtx.strokeStyle = '#0288d1';
+      stretchCtx.lineWidth = 10;
+      stretchCtx.stroke();
+
+      // Draw shoulders
+      stretchCtx.beginPath();
+      stretchCtx.moveTo(stretchCanvas.width / 2 - 40 + Math.sin(angle) * 20, stretchCanvas.height * 0.4 + shoulderOffset);
+      stretchCtx.lineTo(stretchCanvas.width / 2 + 40 + Math.sin(angle) * 20, stretchCanvas.height * 0.4 + shoulderOffset);
+      stretchCtx.strokeStyle = '#0288d1';
+      stretchCtx.lineWidth = 8;
+      stretchCtx.stroke();
+
+      // Draw arms (for arm circles)
+      stretchCtx.beginPath();
+      stretchCtx.moveTo(stretchCanvas.width / 2 - 40 + Math.sin(angle) * 20, stretchCanvas.height * 0.4 + shoulderOffset);
+      stretchCtx.lineTo(stretchCanvas.width / 2 - 60 + Math.sin(angle) * 20 + Math.cos(armAngle) * 30, stretchCanvas.height * 0.4 + shoulderOffset + Math.sin(armAngle) * 30);
+      stretchCtx.moveTo(stretchCanvas.width / 2 + 40 + Math.sin(angle) * 20, stretchCanvas.height * 0.4 + shoulderOffset);
+      stretchCtx.lineTo(stretchCanvas.width / 2 + 60 + Math.sin(angle) * 20 + Math.cos(armAngle) * 30, stretchCanvas.height * 0.4 + shoulderOffset + Math.sin(armAngle) * 30);
+      stretchCtx.strokeStyle = '#0288d1';
+      stretchCtx.lineWidth = 6;
+      stretchCtx.stroke();
+
+      // Draw wrists (for wrist rotations)
+      stretchCtx.beginPath();
+      stretchCtx.arc(stretchCanvas.width / 2 - 60 + Math.sin(angle) * 20 + Math.cos(armAngle) * 30 + Math.cos(wristAngle) * 10, stretchCanvas.height * 0.4 + shoulderOffset + Math.sin(armAngle) * 30 + Math.sin(wristAngle) * 10, 5, 0, Math.PI * 2);
+      stretchCtx.arc(stretchCanvas.width / 2 + 60 + Math.sin(angle) * 20 + Math.cos(armAngle) * 30 + Math.cos(wristAngle) * 10, stretchCanvas.height * 0.4 + shoulderOffset + Math.sin(armAngle) * 30 + Math.sin(wristAngle) * 10, 5, 0, Math.PI * 2);
+      stretchCtx.fillStyle = '#a1c4fd';
+      stretchCtx.fill();
+
+      // Draw legs (for ankle rolls)
+      stretchCtx.beginPath();
+      stretchCtx.moveTo(stretchCanvas.width / 2 + Math.sin(angle) * 20, stretchCanvas.height * 0.7 + shoulderOffset);
+      stretchCtx.lineTo(stretchCanvas.width / 2 - 20 + Math.sin(angle) * 20, stretchCanvas.height * 0.9 + shoulderOffset);
+      stretchCtx.moveTo(stretchCanvas.width / 2 + Math.sin(angle) * 20, stretchCanvas.height * 0.7 + shoulderOffset);
+      stretchCtx.lineTo(stretchCanvas.width / 2 + 20 + Math.sin(angle) * 20, stretchCanvas.height * 0.9 + shoulderOffset);
+      stretchCtx.strokeStyle = '#0288d1';
+      stretchCtx.lineWidth = 6;
+      stretchCtx.stroke();
+
+      // Draw ankles
+      stretchCtx.beginPath();
+      stretchCtx.arc(stretchCanvas.width / 2 - 20 + Math.sin(angle) * 20 + Math.cos(ankleAngle) * 10, stretchCanvas.height * 0.9 + shoulderOffset + Math.sin(ankleAngle) * 10, 5, 0, Math.PI * 2);
+      stretchCtx.arc(stretchCanvas.width / 2 + 20 + Math.sin(angle) * 20 + Math.cos(ankleAngle) * 10, stretchCanvas.height * 0.9 + shoulderOffset + Math.sin(ankleAngle) * 10, 5, 0, Math.PI * 2);
+      stretchCtx.fillStyle = '#a1c4fd';
+      stretchCtx.fill();
+
+      // Draw head
+      stretchCtx.beginPath();
+      stretchCtx.arc(stretchCanvas.width / 2 + Math.sin(angle) * 30, stretchCanvas.height * 0.3 + shoulderOffset + headOffset, 30, 0, Math.PI * 2);
+      stretchCtx.fillStyle = '#a1c4fd';
+      stretchCtx.fill();
+
+      // Draw eyes
+      stretchCtx.beginPath();
+      stretchCtx.arc(stretchCanvas.width / 2 + Math.sin(angle) * 20 - 10, stretchCanvas.height * 0.28 + shoulderOffset + headOffset, 5, 0, Math.PI * 2);
+      stretchCtx.arc(stretchCanvas.width / 2 + Math.sin(angle) * 20 + 10, stretchCanvas.height * 0.28 + shoulderOffset + headOffset, 5, 0, Math.PI * 2);
+      stretchCtx.fillStyle = '#333';
+      stretchCtx.fill();
+    }
+
+    function animateStretch() {
+      if (!isRunning) return;
+
+      const currentPhase = stretchPhases[phase];
+      stretchInstruction.textContent = currentPhase.text;
+
+      // Smoothly interpolate all parameters
+      const angleStep = (currentPhase.targetAngle - angle) / 20;
+      const shoulderStep = (currentPhase.targetShoulder - shoulderOffset) / 20;
+      const headStep = (currentPhase.targetHead - headOffset) / 20;
+      const armStep = (currentPhase.targetArm - armAngle) / 20;
+      const wristStep = (currentPhase.targetWrist - wristAngle) / 20;
+      const ankleStep = (currentPhase.targetAnkle - ankleAngle) / 20;
+      angle += angleStep;
+      shoulderOffset += shoulderStep;
+      headOffset += headStep;
+      armAngle += armStep;
+      wristAngle += wristStep;
+      ankleAngle += ankleStep;
+
+      drawStretchFigure();
+
+      if (Date.now() - phaseStartTime > currentPhase.duration) {
+        phase++;
+        if (phase >= stretchPhases.length) {
+          isRunning = false;
+          stretchStartBtn.textContent = 'Start';
+          stretchInstruction.textContent = 'Click Start to begin a guided stretch sequence!';
+          angle = 0;
+          shoulderOffset = 0;
+          headOffset = 0;
+          armAngle = 0;
+          wristAngle = 0;
+          ankleAngle = 0;
+          phase = 0;
+        } else {
+          phaseStartTime = Date.now();
+        }
+      }
+
+      if (isRunning) requestAnimationFrame(animateStretch);
+    }
+
+    let phaseStartTime = 0;
+
+    stretchStartBtn.addEventListener('click', () => {
+      if (!isRunning) {
+        isRunning = true;
+        stretchStartBtn.textContent = 'Stop';
+        phase = 0;
+        angle = 0;
+        shoulderOffset = 0;
+        headOffset = 0;
+        armAngle = 0;
+        wristAngle = 0;
+        ankleAngle = 0;
+        phaseStartTime = Date.now();
+        animateStretch();
+      } else {
+        isRunning = false;
+        stretchStartBtn.textContent = 'Start';
+        stretchInstruction.textContent = 'Click Start to begin a guided stretch sequence!';
+        angle = 0;
+        shoulderOffset = 0;
+        headOffset = 0;
+        armAngle = 0;
+        wristAngle = 0;
+        ankleAngle = 0;
+        phase = 0;
+        drawStretchFigure();
+      }
+    });
+
+    drawStretchFigure();
+  </script>
+</body>
+</html>

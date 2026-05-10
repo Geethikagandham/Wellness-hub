@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Wellness Check</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f9fb;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 720px;
+      background: white;
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #0c8691;
+      text-align: center;
+    }
+
+    .hint {
+      text-align: center;
+      color: #556;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .question {
+      margin-bottom: 18px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #e6eef0;
+    }
+
+    .q-text {
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+
+    .options {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+    }
+
+    .option input {
+      transform: scale(1.05);
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    button {
+      background: #0c8691;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover { opacity: 0.95; }
+
+    .result {
+      font-weight: 700;
+      color: #123;
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+
+    .severity {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .sev-minimal { background: #4caf50; }
+    .sev-mild { background: #8bc34a; }
+    .sev-moderate { background: #ffb300; }
+    .sev-modsev { background: #f57c00; }
+    .sev-severe { background: #d32f2f; }
+
+    .urgent {
+      margin-top: 12px;
+      padding: 12px;
+      background: #ffe9e9;
+      color: #8b1d1d;
+      border-radius: 6px;
+      border: 1px solid #f1c2c2;
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      .container { width: 100%; padding: 18px; }
+      .options { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="form" aria-labelledby="wellnessTitle">
+    <h1 id="PHQ-9">PHQ-9 Questionnaire</h1>
+    <p class="hint">Think back over the <strong>past 2 weeks</strong>. For each item, choose how often you've experienced it (0 = Not at all, 3 = Nearly every day).</p>
+
+    <form id="wellnessForm" novalidate>
+      <!-- 1 -->
+      <div class="question" id="q1">
+        <p class="q-text">1. Difficulty concentrating on studying, lectures, or assignments</p>
+        <div class="options" role="radiogroup" aria-labelledby="q1">
+          <label class="option"><input type="radio" name="q1" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q1" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q1" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q1" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="question" id="q2">
+        <p class="q-text">2. Feeling overwhelmed by coursework, deadlines, or academic pressure</p>
+        <div class="options" role="radiogroup" aria-labelledby="q2">
+          <label class="option"><input type="radio" name="q2" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q2" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q2" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q2" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="question" id="q3">
+        <p class="q-text">3. Trouble falling or staying asleep, or sleeping much more than usual</p>
+        <div class="options" role="radiogroup" aria-labelledby="q3">
+          <label class="option"><input type="radio" name="q3" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q3" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q3" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q3" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="question" id="q4">
+        <p class="q-text">4. Feeling down, sad, or losing interest in activities you used to enjoy</p>
+        <div class="options" role="radiogroup" aria-labelledby="q4">
+          <label class="option"><input type="radio" name="q4" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q4" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q4" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q4" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="question" id="q5">
+        <p class="q-text">5. Feeling anxious, tense, or worrying a lot</p>
+        <div class="options" role="radiogroup" aria-labelledby="q5">
+          <label class="option"><input type="radio" name="q5" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q5" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q5" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q5" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="question" id="q6">
+        <p class="q-text">6. Low energy or feeling tired during the day</p>
+        <div class="options" role="radiogroup" aria-labelledby="q6">
+          <label class="option"><input type="radio" name="q6" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q6" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q6" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q6" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="question" id="q7">
+        <p class="q-text">7. Withdrawing from friends, classes, or campus activities</p>
+        <div class="options" role="radiogroup" aria-labelledby="q7">
+          <label class="option"><input type="radio" name="q7" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q7" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q7" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q7" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="question" id="q8">
+        <p class="q-text">8. Using alcohol, cigarettes, or other substances, or other unhealthy coping to manage stress</p>
+        <div class="options" role="radiogroup" aria-labelledby="q8">
+          <label class="option"><input type="radio" name="q8" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q8" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q8" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q8" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="question" id="q9">
+        <p class="q-text">9. Thoughts that you would be better off dead or of hurting yourself</p>
+        <div class="options" role="radiogroup" aria-labelledby="q9">
+          <label class="option"><input type="radio" name="q9" value="0">Not at all (0)</label>
+          <label class="option"><input type="radio" name="q9" value="1">Several days (1)</label>
+          <label class="option"><input type="radio" name="q9" value="2">More than half the days (2)</label>
+          <label class="option"><input type="radio" name="q9" value="3">Nearly every day (3)</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div id="resultText" class="result" aria-live="polite"></div>
+        <div>
+          <button type="submit">Submit</button>
+          <button type="button" id="resetBtn" style="margin-left:10px; background:#c9dede; color:#033233;">Reset</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Calculate score and show interpretation
+    document.getElementById('wellnessForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const totalQuestions = 9;
+      let score = 0;
+      const missing = [];
+
+      for (let i = 1; i <= totalQuestions; i++) {
+        const radios = document.getElementsByName('q' + i);
+        let answered = false;
+        for (const r of radios) {
+          if (r.checked) {
+            score += Number(r.value);
+            answered = true;
+            break;
+          }
+        }
+        if (!answered) missing.push(i);
+      }
+
+      const resultEl = document.getElementById('resultText');
+
+      if (missing.length) {
+        alert('Please answer question(s): ' + missing.join(', '));
+        resultEl.innerHTML = '';
+        return;
+      }
+
+      // Severity interpretation (same thresholds as PHQ-like total 0-27)
+      let severityText = '';
+      let sevClass = '';
+      if (score <= 4) {
+        severityText = 'Minimal or none — keep up healthy habits.';
+        sevClass = 'sev-minimal';
+      } else if (score <= 9) {
+        severityText = 'Mild — self-care and monitoring are recommended.';
+        sevClass = 'sev-mild';
+      } else if (score <= 14) {
+        severityText = 'Moderate — consider reaching out to a counselor or trusted support.';
+        sevClass = 'sev-moderate';
+      } else if (score <= 19) {
+        severityText = 'Moderately severe — professional support recommended.';
+        sevClass = 'sev-modsev';
+      } else {
+        severityText = 'Severe — urgent professional help recommended.';
+        sevClass = 'sev-severe';
+      }
+
+      // Build result HTML
+      let html = '<div>Score: <strong>' + score + '</strong> — <span class="severity ' + sevClass + '">' + severityText + '</span></div>';
+
+      // If question 9 (self-harm) is > 0, show urgent safety guidance
+      const q9Radios = document.getElementsByName('q9');
+      let q9Value = 0;
+      for (const r of q9Radios) {
+        if (r.checked) { q9Value = Number(r.value); break; }
+      }
+      if (q9Value > 0) {
+        html += '<div class="urgent" role="alert" aria-live="assertive">';
+        html += 'Important: You indicated some thoughts of self-harm. If you are in immediate danger, call your local emergency number now or go to the nearest emergency department. ';
+        html += 'If you can, please reach out to a trusted person or your campus counselling service right away.';
+        html += '</div>';
+      } else {
+        // friendly suggestion
+        html += '<div style="margin-top:8px; color:#456;">If your score feels concerning, consider contacting campus counselling, a health professional, or a trusted person for support.</div>';
+      }
+
+      resultEl.innerHTML = html;
+      // Move focus to results for accessibility
+      resultEl.focus();
+    });
+
+    // Reset button listener
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('wellnessForm').reset();
+      document.getElementById('resultText').innerHTML = '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WellnessHub – Student Support</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --brand-yellow: #ffd54a;
+      --brand-purple: #5b2bd9;
+      --brand-blue: #3b82f6;
+      --text-dark: #222;
+      --text-light: #555;
+      --bg: #f9f9ff;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+    }
+
+    nav img {
+      height: 35px;
+      width: 35px;
+      border: 2px solid black;
+      border-radius: 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--brand-purple);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .logo img {
+      width: 40px;
+      border-radius: 50%;
+    }
+
+  #welcomeMsg {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--brand-purple);
+
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      margin-left: auto;
+    }
+
+    nav ul li a {
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    nav ul li a:hover {
+      color: var(--brand-purple);
+    }
+
+    .btn {
+      padding: .6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: .3s;
+    }
+
+    .btn.primary {
+      background: var(--brand-purple);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: #4321b5;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50vh;
+      padding: 2rem 1rem;
+      background: url('https://mind.plus/wp-content/uploads/2022/11/mental-wellness-blog-1024x581.jpg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(91, 43, 217, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Chat Section */
+    .chat-section {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: #fafafa;
+    }
+
+    .chat-section h2,
+    .suggestions {
+      display: none;
+      /* hide heading & suggestions */
+    }
+
+    .chat-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 700px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      padding: .8rem 1rem;
+      z-index: 2000;
+      border: 2px solid black;
+    }
+
+    .chat-box button {
+      flex: 1;
+      background: #fff;
+      text-align: left;
+      border: none;
+      outline: none;
+      padding: .8rem 1rem;
+      font-size: 1rem;
+      border-radius: 50px;
+    }
+
+    .chat-icons {
+      display: flex;
+      gap: .5rem;
+    }
+
+    .chat-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #555;
+      transition: .3s;
+    }
+
+    .chat-icons button:hover {
+      color: var(--brand-purple);
+    }
+
+    /* Features */
+    .features {
+      max-width: 1200px;
+      margin: 1rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      text-align: center;
+      transition: transform .3s;
+    }
+
+    .card button {
+      background-color: #fff;
+      border: none;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card i {
+      font-size: 2rem;
+      color: var(--brand-purple);
+      margin-bottom: .8rem;
+    }
+
+    /* Steps */
+    .steps {
+      background: #fff;
+      padding: 3rem 1rem;
+    }
+
+    .steps h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .step-grid {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .step {
+      background: var(--bg);
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      transition: .3s;
+    }
+
+    .step:hover {
+      background: #f0edff;
+    }
+
+    .step img {
+      width: 80px;
+      margin-bottom: 1rem;
+    }
+
+    /* Why Choose Us */
+    .why-choose {
+      background: #fff;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    .why-choose h2 {
+      font-size: 2rem;
+      margin-bottom: .5rem;
+    }
+
+    .why-choose .subtitle {
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+
+    .why-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      transition: transform .3s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .why-card i {
+      font-size: 2rem;
+      color: var(--brand-purple);
+      margin-bottom: 1rem;
+    }
+
+    .why-card h3 {
+      margin-bottom: .6rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand-purple);
+      color: #fff;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+
+    footer .socials {
+      margin: 1rem 0;
+    }
+
+    footer .socials a {
+      margin: 0 .5rem;
+      font-size: 1.2rem;
+      color: #fff;
+      transition: .3s;
+    }
+
+    footer .socials a:hover {
+      color: var(--brand-yellow);
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .chat-section h2 {
+        font-size: 1.4rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      /* you can replace with hamburger later */
+    }
+
+    .btn.primary {
+      background: var(--brand-purple);
+      color: #fff;
+      border-radius: 10px;
+      /* added */
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+  <nav>
+    <div class="logo">
+      <span id="welcomeMsg"></span>
+    </div>
+
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#footer">Contact</a></li>
+      <li><a href="#partner">JoinUs</a></li>
+      <li><a href="games.html"><img src="https://cdn-icons-png.flaticon.com/512/8002/8002111.png"></a></li>
+    </ul>
+  </nav>
+</header>
+
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>You’re Not Alone</h1>
+      <p>Confidential mental health & psychology support for students in higher education.</p>
+      <button class="btn primary" onclick="window.location.href='journal.html' ">Journal Your Day</button>
+    </div>
+  </section>
+
+  <!-- Chat Section -->
+  <section class="chat-section">
+    <h2>Hi there. What’s on your mind today?</h2>
+    <div class="chat-box">
+      <button onclick="window.location.href='chatbotanimation.html' "> Message Healix...</button>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="card">
+      <button onclick="window.location.href='chatbot.html' ">
+        <i class="fa-solid fa-comments"></i>
+        <h3>Anonymous Chat</h3>
+        <p>Connect instantly with supportive listeners and peers.</p>
+      </button>
+    </div>
+    <div class="card">
+      <button onclick="window.location.href='assessment.html' ">
+        <i class="fa-solid fa-clipboard-check"></i>
+        <h3>Self-Assessment</h3>
+        <p>Quick screening tools to understand your mental well-being.</p>
+      </button>
+    </div>
+    <div class="card">
+      <button onclick="window.location.href='resource.html'">
+        <i class="fa-solid fa-book"></i>
+        <h3>Resources</h3>
+        <p>Guides and articles to help you manage stress and improve balance.</p>
+      </button>
+    </div>
+    <div class="card">
+      <button onclick="window.location.href='Booking.html'">
+        <i class="fa-solid fa-calendar-check"></i>
+        <h3>Appointments</h3>
+        <p>Request confidential counseling sessions when needed.</p>
+      </button>
+    </div>
+  </section>
+
+  <section id="steps" class="steps">
+    <h2>How it works</h2>
+    <div class="step-grid">
+      <div class="step">
+        <img src="https://img.icons8.com/color/96/anonymous-mask.png" alt="step1">
+        <h3>Sign up anonymously</h3>
+      </div>
+      <div class="step">
+        <img src="https://img.icons8.com/color/96/chat.png" alt="step2">
+        <h3>Chat or take a quick assessment</h3>
+      </div>
+      <div class="step">
+        <img src="https://img.icons8.com/color/96/mental-health.png" alt="step3">
+        <h3>Get guidance and resources</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section id="why" class="why-choose">
+    <h2>Why Choose Us?</h2>
+    <p class="subtitle">Because your mental well-being matters.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <i class="fa-solid fa-user-shield"></i>
+        <h3>Confidential & Secure</h3>
+        <p>Your conversations stay private and safe.</p>
+      </div>
+      <div class="why-card">
+        <i class="fa-solid fa-headset"></i>
+        <h3>24/7 Availability</h3>
+        <p>Get support anytime, anywhere, when you need it most.</p>
+      </div>
+      <div class="why-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h3>Expert Guidance</h3>
+        <p>Talk to trained psychologists and student mentors.</p>
+      </div>
+      <div class="why-card">
+        <i class="fa-solid fa-heart"></i>
+        <h3>Student-Friendly</h3>
+        <p>Designed with empathy for student life and challenges.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner With Us Section -->
+  <section id="partner" style="background:linear-gradient(to bottom, #fff9e6, #fff); padding:3rem 1rem;">
+    <div style="max-width:1000px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start;">
+      <!-- Left Content -->
+      <div>
+        <h2 style="color:#5b2bd9; font-size:2rem; margin-bottom:1rem;">Wellbeing Solutions for Organizations</h2>
+        <p style="color:#333; font-size:1.1rem; line-height:1.6;">
+          Please complete the form if you want to partner with us to enhance your organization’s
+          employee mental well-being.
+        </p>
+        <img
+          src="https://media.istockphoto.com/id/1298405314/vector/job-interview.jpg?s=612x612&w=0&k=20&c=F3P4brlXN7S35fe73OrxrKs0-FMc3VoMSuv6I6VIcGg="
+          alt="Wellbeing illustration" style="margin-top:2rem; max-width:100%; border-radius:12px;">
+      </div>
+      <!-- Right Form -->
+      <div style="background:#fff; padding:2rem; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.08);">
+        <form>
+          <p style="margin-bottom:1rem; font-weight:600; color:#333;">What are you looking for?</p>
+          <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+            <label><input type="radio" name="purpose" checked> To partner with WellnessHub</label>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+            <input type="text" placeholder="First Name *" required
+              style="padding:.8rem; border:1px solid #ccc; border-radius:6px;">
+            <input type="text" placeholder="Last Name *" required
+              style="padding:.8rem; border:1px solid #ccc; border-radius:6px;">
+            <input type="tel" placeholder="Phone Number *" required
+              style="padding:.8rem; border:1px solid #ccc; border-radius:6px;">
+            <input type="email" placeholder="Email Address *" required
+              style="padding:.8rem; border:1px solid #ccc; border-radius:6px;">
+            <input type="text" placeholder="Your Organization *" required
+              style="padding:.8rem; border:1px solid #ccc; border-radius:6px;">
+            <input type="text" placeholder="Your Role *" required
+              style="padding:.8rem; border:1px solid #ccc; border-radius:6px;">
+          </div>
+
+          <textarea placeholder="How can we help you? (Optional)" rows="4"
+            style="width:100%; padding:.8rem; border:1px solid #ccc; border-radius:6px; margin-bottom:1.5rem;"></textarea>
+
+          <button type="submit"
+            style="background:#5b2bd9; color:#fff; padding:.8rem 1.5rem; border:none; border-radius:6px; font-weight:bold; cursor:pointer; transition:.3s;">
+            Submit
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <p><strong>CampusDost Prototype</strong> – For demo only, not a medical service.</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <p>In crisis, please call your local emergency number or helpline.</p>
+    <p>© 2025 CampusDost</p>
+  </footer>
+
+  <script>
+    // Simple testimonial slider (unused but left intact)
+    let index = 0;
+    const testimonials = document.querySelectorAll('.testimonial');
+    function showTestimonial(i) {
+      testimonials.forEach((t, idx) => t.classList.toggle('active', idx === i));
+    }
+    if (testimonials.length > 0) {
+      setInterval(() => {
+        index = (index + 1) % testimonials.length;
+        showTestimonial(index);
+      }, 4000);
+    }
+
+    // Dynamic welcome message
+    const username = localStorage.getItem("loggedInUser") || "Guest";
+    document.getElementById("welcomeMsg").textContent = `Hi, ${username}!`;
+  </script>
+</body>
+
+</html>

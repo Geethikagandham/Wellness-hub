@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - CampusDost</title>
+  <style>
+    :root {
+      --brand-purple: #5b2bd9;
+      --brand-yellow: #ffd54a;
+    }
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #f9f7ff, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      background: #fff;
+      color: #333;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      transition: transform 0.3s ease;
+    }
+    
+    h1 {
+      margin-bottom: 1rem;
+      color: var(--brand-purple);
+      font-size: 1.8rem;
+    }
+    p {
+      margin-bottom: 2rem;
+      color: #555;
+      font-size: 1rem;
+    }
+    .options {
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    .options label {
+      display: block;
+      margin: 0.8rem 0;
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .options input[type="radio"] {
+      margin-right: 0.6rem;
+      accent-color: var(--brand-purple);
+    }
+    .options label:hover {
+      background: #f3f0ff;
+      border-color: var(--brand-purple);
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--brand-purple);
+      color: #fff;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #4321b5;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>Choose Your Role</h1>
+    <p>Select your role to continue</p>
+    
+    <div class="options">
+      <label><input type="radio" name="role" value="mentor">Mentor</label>
+      <label><input type="radio" name="role" value="student">Student</label>
+    </div>
+    
+    <button class="btn" onclick="redirectUser()">Submit</button>
+  </div>
+
+  <script>
+    function redirectUser() {
+      const selected = document.querySelector('input[name="role"]:checked');
+      if (!selected) {
+        alert("Please select a role first!");
+        return;
+      }
+      if (selected.value === "mentor") {
+        location.href = "mentorlogin.html";
+      } else if (selected.value === "student") {
+        location.href = "studentlogin.html";
+      }
+    }
+  </script>
+</body>
+</html>

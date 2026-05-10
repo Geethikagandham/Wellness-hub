@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; font-family:"Poppins",sans-serif; height:100vh; display:flex; background:linear-gradient(135deg,#7105dd,#b9b0c8); color:#f8f6f6; overflow:hidden; }
+  .sidebar { width:280px; background: rgba(179, 160, 160, 0.08); backdrop-filter: blur(15px); border-right:1px solid rgba(255,255,255,0.2); display:flex; flex-direction:column; padding:15px; box-sizing:border-box; overflow-y:auto; }
+  .sidebar h2 { margin:0 0 10px 0; font-size:18px; font-weight:600; text-transform:uppercase; }
+  #meditationBtn { position:fixed; top:20px; right:20px; z-index:200; background:#372941; border:none; color:white; padding:12px 20px; border-radius:25px; font-weight:500; cursor:pointer; transition: background 0.3s, transform 0.3s; }
+  #meditationBtn:hover { background:#6936e8; transform:scale(1.05); }
+  .daily-tip { background: rgba(31,2,40,0.9); padding:12px; border-radius:12px; margin-bottom:15px; font-size:14px; line-height:1.4; animation:fadeIn 1s ease; cursor:pointer; transition: transform 0.3s, background 0.3s; }
+  .daily-tip:hover { transform: translateY(-3px); background: rgba(31,2,40,1); }
+  .daily-tip h3 { margin:0 0 6px 0; font-size:14px; font-weight:600; text-transform:uppercase; }
+  .daily-tip p { margin:0; }
+  .tip-btn { margin-top:8px; padding:6px 12px; border-radius:20px; background:#7c4dff; border:none; color:#fff; font-size:12px; cursor:pointer; transition: background 0.3s, transform 0.2s; }
+  .tip-btn:hover { background:#6936e8; transform:scale(1.05); }
+  .chat-area { flex:1; display:flex; flex-direction:column; background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); }
+  .chat-header { padding:15px; display:flex; align-items:center; background: rgba(255,255,255,0.15); border-bottom:1px solid rgba(255,255,255,0.2); }
+  .chat-header img { width:40px; height:40px; border-radius:50%; margin-right:10px; border:2px solid rgba(255,255,255,0.4); }
+  .messages { flex:1; padding:20px; overflow-y:auto; }
+  .input-area { display:flex; padding:15px; border-top:1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); }
+  .input-area input { flex:1; padding:12px; border-radius:25px; border:none; outline:none; font-size:14px; background: rgba(255,255,255,0.2); color:#fff; }
+  .input-area input::placeholder { color: rgba(255,255,255,0.7); }
+  .input-area button { margin-left:10px; background:#7c4dff; border:none; color:white; padding:12px 20px; border-radius:25px; cursor:pointer; font-weight:500; transition: background 0.3s, transform 0.2s; }
+  .input-area button:hover { background:#6936e8; transform:scale(1.05); }
+  .user { margin:5px 0; color:#fff; }
+  .bot { margin:5px 0; color:#ffd; }
+
+  /* Meditation Overlay */
+  #meditationOverlay { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0); width:320px; height:320px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:100; transition: transform 0.5s ease; background: rgba(0,0,0,0.25); }
+  #meditationOverlay.active { transform:translate(-50%,-50%) scale(1); }
+  #meditationPhase { margin-top:15px; font-size:18px; text-align:center; color:white; }
+  #closeMeditation { margin-top:25px; padding:6px 12px; border-radius:20px; background:#7c4dff; border:none; cursor:pointer; color:white; }
+  #closeMeditation:hover { background:#6936e8; }
+
+  .circle { position:absolute; border:3px solid #4b0082; border-radius:50%; animation:zoom 3s ease-in-out infinite alternate; }
+  .circle:nth-child(2) { border-color:#6a0dad; animation-delay:0.5s; }
+  .circle:nth-child(3) { border-color:#8a2be2; animation-delay:1s; }
+
+  @keyframes zoom { 0%{transform:scale(0.7);opacity:0.6;} 50%{transform:scale(1.2);opacity:1;} 100%{transform:scale(0.7);opacity:0.6;} }
+  @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Chat History</h2>
+  <div class="daily-tip" id="dailyTipCard">
+    <h3>Daily Wellness Tip</h3>
+    <p id="tip-text"></p>
+    <button class="tip-btn" id="newTipBtn">💡 Show Another Tip</button>
+  </div>
+</div>
+
+<div class="chat-area">
+  <div class="chat-header">
+    <img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png">
+    <span>Wellness Assistant 🌿</span>
+  </div>
+  <div class="messages"></div>
+  <div class="input-area">
+    <input type="text" placeholder="Type your message...">
+    <button>Send</button>
+  </div>
+</div>
+
+<button id="meditationBtn">Mini Meditation 🧘‍♀️</button>
+
+<div id="meditationOverlay">
+  <div class="circle" style="width:160px;height:160px;"></div>
+  <div class="circle" style="width:200px;height:200px;"></div>
+  <div class="circle" style="width:240px;height:240px;"></div>
+  <p id="meditationPhase">Get Ready...</p>
+  <button id="closeMeditation">Close</button>
+</div>
+
+<script>
+  // Daily Tips
+  const tips = ["Take 10 deep breaths to calm your mind.","Drink a glass of water first thing in the morning.","Stretch for 5 minutes every hour.","Write down 3 things you are grateful for today"];
+  function setTip(index = null){
+      let tipIndex = index!==null ? index : new Date().getDate()%tips.length;
+      document.getElementById("tip-text").textContent = tips[tipIndex];
+  }
+  setTip();
+  document.getElementById("newTipBtn").addEventListener("click", ()=>{ let randomIndex = Math.floor(Math.random()*tips.length); setTip(randomIndex); });
+
+  // Meditation Timer
+  const meditationBtn = document.getElementById("meditationBtn");
+  const overlay = document.getElementById("meditationOverlay");
+  const closeBtn = document.getElementById("closeMeditation");
+  const phaseText = document.getElementById("meditationPhase");
+  const phases = ["Inhale 🌬️","Hold 🫁","Exhale 🌫️","Hold 🫁"];
+  const phaseDuration = 2000;
+  const totalTime = 120000; // 2 minutes
+  let meditationInterval;
+  const elementsToBlur = [document.querySelector('.sidebar'), document.querySelector('.chat-area')];
+
+  meditationBtn.addEventListener("click", () => {
+      overlay.classList.add("active");
+      elementsToBlur.forEach(el=>el.style.filter="blur(8px)");
+      let elapsed=0, phaseIndex=0;
+      if(meditationInterval) clearInterval(meditationInterval);
+      meditationInterval = setInterval(()=>{
+          if(elapsed>=totalTime){ clearInterval(meditationInterval); phaseText.textContent="Well done! 🧘‍♂️"; return; }
+          phaseText.textContent=phases[phaseIndex];
+          phaseIndex=(phaseIndex+1)%phases.length;
+          elapsed+=phaseDuration;
+      }, phaseDuration);
+  });
+
+  closeBtn.addEventListener("click", () => {
+    overlay.classList.remove("active");
+    elementsToBlur.forEach(el => el.classList.remove("blur-bg"));
+    phaseText.textContent = "Get Ready...";
+  });
+
+  // Chatbot functionality
+  const inputBox=document.querySelector(".input-area input");
+  const sendBtn=document.querySelector(".input-area button");
+  const messagesDiv=document.querySelector(".messages");
+
+  function appendMessage(sender,text){
+      const div=document.createElement("div");
+      div.className = sender;
+      div.innerHTML = `<b>${sender==="user"?"You":"Bot"}:</b> ${text}`;
+      messagesDiv.appendChild(div);
+      messagesDiv.scrollTop=messagesDiv.scrollHeight;
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  inputBox.addEventListener("keypress", e=>{ if(e.key==="Enter") sendMessage(); });
+
+  function sendMessage(){
+      const msg=inputBox.value.trim();
+      if(!msg) return;
+      appendMessage("user", msg);
+      inputBox.value="";
+      fetch("/get",{
+          method:"POST",
+          headers:{"Content-Type":"application/x-www-form-urlencoded"},
+          body:"msg="+encodeURIComponent(msg)
+      })
+      .then(res=>res.json())
+      .then(data=>{ appendMessage("bot", data.response); })
+      .catch(()=>{ appendMessage("bot","Oops! Something went wrong."); });
+  }
+</script>
+</body>
+</html>
